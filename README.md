@@ -1,73 +1,72 @@
 # QDC Mini Assignment
 
-This repository contains a very small slice of **QDC (Quick Dry Cleaning Software)**, a B2B POS and business management app for retail laundry and dry-cleaning businesses. The goal is to simulate how you would work with an existing TypeScript/NestJS/React codebase, extend features, and reason about tradeoffs.
+A mini laundry/garment processing dashboard with a **NestJS backend** (REST API, in-memory data) and a **React frontend** (CRA + TypeScript). Displays orders and their garments with statuses: `received`, `in_cleaning`, `ready`, `delivered`.
 
-## Business Context
-
-Dry-cleaning stores use QDC to manage orders, garments, and delivery. Each order contains multiple garments with statuses such as `received`, `in_cleaning`, `ready`, and `delivered`. Staff need quick visibility into what is in progress, what is ready for pickup, and what has already been delivered.
-
-This mini app exposes a simple API to list orders and a React UI to display them.
-
-## What Is Already Implemented
-
-### Backend (NestJS)
-- A NestJS application under `server/`.
-- `OrdersService` with in-memory mock data representing a couple of orders and garments.
-- `GET /api/orders` to list all orders.
-- `GET /api/orders/:id` to fetch a single order by ID (returns a simple `{ error: string }` object if not found).
-
-### Frontend (React + TypeScript)
-- A minimal React app under `client/`.
-- `App.tsx` fetches orders from `http://localhost:3001/api/orders` and displays loading/error states.
-- `OrdersList.tsx` renders a basic card for each order and lists garments with a human-friendly status label.
-
-## Your Tasks (High Level)
-
-You do **not** need to build a full product. Focus on:
-
-1. **Reading and understanding** the existing code and data flow (NestJS backend → REST API → React frontend).
-2. **Completing the two implementation tasks** described separately (they will refer to specific files and function signatures).
-3. **Answering the theory questions** about design, tradeoffs, and edge cases in this codebase and the broader QDC domain.
-
-The implementation tasks are intentionally small (15–30 minutes each) and independent of each other.
-
-## Running the Project
+## Quick Start
 
 ### Prerequisites
-- Node.js 18+ (Node 20 recommended)
 
-### Install dependencies
+- **Node.js** 18+ (Node 20 recommended)
+- **npm** 9+ (comes with Node.js)
 
-From the repository root:
-
-```bash
-npm run install-all
-``
-
-This uses npm workspaces to install dependencies for both `server` and `client`.
-
-### Start the backend and frontend together
-
-From the repository root:
+### Setup & Run
 
 ```bash
+# 1. Clone the repo
+git clone <repo-url>
+cd assignment-13-1780050387207
+
+# 2. Install all dependencies (server + client)
+npm install
+
+# 3. Start both backend and frontend
 npm run dev
 ```
 
 This will:
-- Start the NestJS server on **http://localhost:3001** (API under `/api`).
-- Start the React app on **http://localhost:3000**.
+- Start the NestJS API server at **http://localhost:3001**
+- Start the React frontend at **http://localhost:3000**
 
-### Useful URLs
+> The frontend auto-proxies to the backend. Open `http://localhost:3000` in your browser.
 
-- `GET http://localhost:3001/api/orders` — list all orders.
-- `GET http://localhost:3001/api/orders/ORD-1001` — fetch a specific order.
-- `http://localhost:3000` — React UI showing the orders.
+## API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/orders` | List all orders with garments |
+| GET | `/api/orders/summary` | Garment count by status (e.g., `{"received":1,"in_cleaning":1,"ready":1}`) |
+| GET | `/api/orders/:id` | Single order by ID (e.g., `ORD-1001`) |
+
+## Frontend Features
+
+- **Orders list** — cards with order ID, customer name, creation date, and garments
+- **Status filter dropdown** — filter garments by `received`, `in_cleaning`, `ready`, or `delivered`
+- **Loading & error states** — shown during fetch and on network failure
+- **Empty state** — "No garments match the selected filter" when nothing matches
+
+## Project Structure
+
+```
+├── client/                     # React frontend (CRA + TypeScript)
+│   ├── public/index.html
+│   └── src/
+│       ├── App.tsx             # Root — fetches orders, filter dropdown
+│       ├── OrdersList.tsx      # Renders order cards with garment filter
+│       └── index.tsx           # Entry point
+├── server/                     # NestJS backend
+│   └── src/
+│       ├── main.ts             # Bootstrap (CORS, prefix /api, port 3001)
+│       ├── app.module.ts
+│       └── orders/
+│           ├── orders.module.ts
+│           ├── orders.controller.ts   # REST endpoints
+│           └── orders.service.ts      # Business logic + in-memory data
+├── package.json                # Root workspace config
+└── README.md
+```
 
 ## Notes
 
-- The data is in-memory only; restarting the server resets it.
-- Error handling and validation are intentionally minimal to keep the code small.
-- You are free to refactor small pieces if it helps you implement the tasks cleanly, but keep the overall structure recognizable.
-
-When you work on the implementation tasks, please follow TypeScript types carefully and think about how this would scale to more complex workflows (e.g., billing, delivery, prepaid packages) in a real QDC environment.
+- Data is **in-memory** — restarting the server resets all orders
+- No database required
+- No CSS framework — minimal inline styles only
