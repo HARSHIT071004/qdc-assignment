@@ -5,6 +5,11 @@ import { OrdersService, Order } from './orders.service';
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
+  @Get('summary')
+  getSummary(): Record<string, number> {
+    return this.ordersService.getGarmentStatusSummary();
+  }
+
   @Get()
   getOrders(): Order[] {
     return this.ordersService.findAll();

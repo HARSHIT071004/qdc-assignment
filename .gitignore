@@ -1,0 +1,10 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+dist/
+
+# Auto-generated planning files (not part of assignment submission)
+PLAN.md
+CODE_WALKTHROUGH.md
+PROJECT_SUMMARY.md
+COMMIT_PLAN.md

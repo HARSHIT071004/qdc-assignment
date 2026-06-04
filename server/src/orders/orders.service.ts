@@ -46,5 +46,13 @@ export class OrdersService {
     return ORDERS.find((o) => o.id === id);
   }
 
-  // NOTE: You will add more methods here in the implementation tasks.
+  getGarmentStatusSummary(): Record<string, number> {
+    const counts: Record<string, number> = {};
+    for (const order of ORDERS) {
+      for (const garment of order.garments) {
+        counts[garment.status] = (counts[garment.status] || 0) + 1;
+      }
+    }
+    return counts;
+  }
 }
